@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <!-- 수업용 「모두 같은 문제」 — ?fix=1 로 열면 문제·보기 순서가 고정됩니다 -->
 <script src="https://hongyul67-cpu.github.io/links/fixorder.js"></script>
+<!-- 그림 — 그리는 도구(fig.js)는 links 의 공용 파일, 그림 모음(figs.js)은 이 저장소 것. 배우기 첫 쪽이 불러오자마자 그려지므로 head 에 둔다 -->
+<script src="https://hongyul67-cpu.github.io/links/fig.js"></script>
+<script src="figs.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>재료기호 마스터 — SM45C · SS400 · GC250 해독</title>
 <style>
@@ -85,6 +88,7 @@
   .dot.on{background:var(--accent)} .dot.seen{background:var(--link)}
   h2.step{font-size:1.12rem;margin:0 0 8px;color:var(--accent)}
   .body{font-size:.93rem;line-height:1.7;color:var(--text-dim)}
+  #learnFigs{margin:12px 0 4px}
   .body b{color:var(--text)} .body .hl{color:var(--accent);font-weight:800}
 
   /* 조립 게임 */
@@ -169,6 +173,7 @@
       </div>
       <h2 class="step" id="learnTitle"></h2>
       <div class="body" id="learnBody"></div>
+      <div class="lfig" id="learnFigs"></div>
 
       <div id="wPart" class="hidden">
         <div class="partlist" id="partTable"></div>
@@ -195,6 +200,7 @@
         <div class="explain" style="margin-top:12px">부품란에 <code>SCM415</code>만 쓰고 열처리는 <b>비고란이나 주서</b>에 적기도 합니다. 예: <b>전체 열처리 HRC 50±2</b>.</div>
         <div id="htFig" style="margin-top:12px"></div>
         <table class="t parts" id="htTable" style="margin-top:12px"></table>
+        <div class="lfig" id="htCool" style="margin-top:14px"></div>
       </div>
 
       <!-- 선생님용 입구 — 학생용 배우기는 그대로 두고, 같은 내용을 교실 화면용
@@ -454,26 +460,25 @@ const HEAT=[
 ];
 function renderHeat(){
   const f=el("htFig");
-  if(f) f.innerHTML =
-    '<div style="background:var(--paper,#f4efe0);border-radius:10px;padding:10px">'+
-    '<svg viewBox="0 0 300 96" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:106px;display:block">'+
-      '<text x="8" y="12" fill="#5b7286" font-size="9">부품 전체</text>'+
-      '<rect x="8" y="22" width="120" height="40" fill="#c9d4e2" stroke="#1c3247" stroke-width="2"/>'+
-      '<text x="8" y="78" fill="#1c3247" font-size="9">부품란·주서에 적는다</text>'+
-      '<text x="8" y="90" fill="#c2410c" font-size="9">전체 열처리 HRC 50±2</text>'+
-      '<text x="168" y="12" fill="#5b7286" font-size="9">부품 일부</text>'+
-      '<rect x="168" y="22" width="120" height="40" fill="#c9d4e2" stroke="#1c3247" stroke-width="2"/>'+
-      '<line x1="228" y1="17" x2="288" y2="17" stroke="#c2410c" stroke-width="3" stroke-dasharray="16,4,3,4"/>'+
-      '<text x="168" y="78" fill="#1c3247" font-size="9">외형선에 나란히 조금 떼어서</text>'+
-      '<text x="168" y="90" fill="#c2410c" font-size="9">굵은 1점 쇄선 + 열처리 방법</text>'+
-    '</svg></div>';
+  /* 전체/일부 열처리 표시 · 냉각 방법 그림은 figs.js(links/fig.js) — 수업 슬라이드와 같은 그림 */
+  if(f && window.FIG) f.innerHTML=FIG.figure('heat-mark');
+  const hc=el("htCool");
+  if(hc && window.FIG) hc.innerHTML=FIG.figure('heat-cool');
   const t=el("htTable");
   if(t) t.innerHTML='<tr><th>강의 열처리</th><th>무엇을 하는가</th></tr>'+
     HEAT.map(r=>'<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td></tr>').join("");
 }
+/* 배우기 쪽 본문 아래 그림 — 어느 쪽에 붙는지는 figs.js 의 pages 가 정한다 */
+function renderLearnFigs(n){
+  const box=el("learnFigs"); if(!box) return;
+  const keys=(window.FIG && window.FIGS) ? Object.keys(FIGS).filter(k=>(FIGS[k].pages||[]).indexOf(n)>=0) : [];
+  box.innerHTML=!keys.length ? "" : keys.length===1 ? FIG.figure(keys[0]) : FIG.gallery(keys);
+  box.style.display=keys.length?"":"none";
+}
 function renderLearn(){
   const L=LEARN[page];
   el("learnTitle").innerHTML=L.title; el("learnBody").innerHTML=L.body;
+  renderLearnFigs(page+1);
   ["wPart","wDec","wTable","wSuffix"].forEach(w=>el(w).classList.toggle("hidden",w!==L.widget));
   el("learnPos").textContent=(page+1)+" / "+LEARN.length;
   el("learnDots").innerHTML=LEARN.map((_,i)=>

@@ -11,6 +11,7 @@
        표면 경화 방법 4가지(침탄·고주파·질화·코팅 도금)
      · 같은 단원 강의용 PPT — 슬라이드 순서를 여기에 맞췄다
    ▸ 배우기 4쪽은 그대로 둔다. 슬라이드는 별도의 한 벌이다.
+   ▸ shared('키') 인 그림은 figs.js 의 것 — 배우기와 수업 슬라이드가 같은 그림을 쓴다.
    ══════════════════════════════════════════════════════════════ */
 (function () {
 'use strict';
@@ -64,6 +65,8 @@ function table(w, cols, rows, o) {
 }
 
 var FIG = {};
+/* figs.js(배우기와 같은 그림)를 쓴다 — 2026-09-30 그림05 */
+function shared(k) { return (window.FIG && window.FIG.has && window.FIG.has(k)) ? window.FIG.svgOf(k, { labels: false }) : '';  /* 빈칸의 답이 되는 이름표(ans)는 ? 로 */ }
 
 /* ══ 1. 개요 ══ */
 FIG.partList = function () {
@@ -136,20 +139,7 @@ function decode(code, parts, note) {
   if (note) b += tx(w / 2, 78 + parts.length * 26 + 8, note, { s: 12.5, c: DIM });
   return S(w, 78 + parts.length * 26 + (note ? 22 : 4), b);
 }
-FIG.three = function () {
-  return S(620, 176,
-    box(140, 14, 340, 52, { f: '#fff', c: INK, w: 2 }) +
-    tx(200, 52, 'S', { s: 30, w: 700, c: HOT }) +
-    tx(300, 52, 'S', { s: 30, w: 700, c: BLUE }) +
-    tx(410, 52, '540', { s: 30, w: 700, c: GRN }) +
-    ln(200, 66, 200, 92, { c: HOT, w: 1.4, d: '4,3' }) +
-    ln(300, 66, 300, 116, { c: BLUE, w: 1.4, d: '4,3' }) +
-    ln(410, 66, 410, 140, { c: GRN, w: 1.4, d: '4,3' }) +
-    tx(206, 96, '첫 부분 — 재질 (무슨 금속인가)', { s: 13.5, a: 'start', c: HOT, w: 700 }) +
-    tx(306, 120, '중간 부분 — 규격명 · 제품명', { s: 13.5, a: 'start', c: BLUE, w: 700 }) +
-    tx(416, 144, '끝 부분 — 종류 (강도 · 탄소량 · 몇 종)', { s: 13.5, a: 'start', c: GRN, w: 700 }) +
-    tx(310, 168, '같은 S 라도 앞의 S 는 재질 「강」, 뒤의 S 는 제품명 「일반 구조용 압연재」', { s: 12, c: DIM }));
-};
+FIG.three = function () { return shared('three-parts'); };
 FIG.firstTable = function () {
   return table(620,
     [{ x: 70, label: '기호' }, { x: 200, label: '재질' }, { x: 380, label: '기호' }, { x: 520, label: '재질' }],
@@ -304,19 +294,7 @@ FIG.readAll = function () {
   return S(620, 178, b);
 };
 
-FIG.heatCompare = function () {
-  var b = box(14, 14, 290, 120, { f: '#f8fafc' }) + box(316, 14, 290, 120, { f: '#f8fafc' });
-  b += tx(159, 40, '부품 전체를 열처리', { s: 14, w: 700, c: HOT });
-  b += tx(159, 68, '부품란의 비고 · 주서에', { s: 12.5 });
-  b += tx(159, 90, '「전체 열처리 HRC 50±2」', { s: 12.5, c: DIM });
-  b += tx(159, 116, '글로 적는다', { s: 12.5, w: 700 });
-  b += tx(461, 40, '부품의 일부만 열처리', { s: 14, w: 700, c: BLUE });
-  b += tx(461, 68, '그 범위의 외형선에 나란히', { s: 12.5 });
-  b += tx(461, 90, '조금 떼어 굵은 1점 쇄선', { s: 12.5, c: DIM });
-  b += tx(461, 116, '그림으로 나타낸다', { s: 12.5, w: 700 });
-  b += tx(310, 156, '열처리할 범위가 부품의 일부인가 전체인가로 갈린다', { s: 12.5, c: DIM });
-  return S(620, 168, b);
-};
+FIG.heatCompare = function () { return shared('heat-mark'); };
 
 /* ══════════════════════════════════════════════════════════════
    슬라이드 원고 — 25장 / 6단원
