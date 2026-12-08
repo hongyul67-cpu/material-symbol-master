@@ -176,6 +176,7 @@
     <button class="tab" id="tabBuild" aria-pressed="false">도전 ① 기호 조립</button>
     <button class="tab" id="tabRead" aria-pressed="false">도전 ② 기호 해독</button>
     <button class="tab" id="tabPart" aria-pressed="false">도전 ③ 부품란 읽기</button>
+    <button class="tab arcade" id="tabArcade" type="button">⚡ 아케이드</button>
     <button class="tab" id="tabExam" aria-pressed="false">🎯 종합시험</button>
   </div>
 
@@ -359,6 +360,8 @@
 })();
 </script>
 <script src="https://hongyul67-cpu.github.io/links/fx.js"></script>
+<!-- 아케이드(60초 러시·서바이벌·스피드런) — 공용 게임 틀, 문제는 아래 GEN 을 그대로 쓴다 -->
+<script src="https://hongyul67-cpu.github.io/links/arcade.js"></script>
 <script>
 (function(){
 "use strict";
@@ -978,6 +981,34 @@ function showTab(id){
   else startQuiz(TABS[id], id==="tabExam"?20:8);
 }
 Object.keys(TABS).forEach(t=>el(t).onclick=()=>showTab(t));
+
+/* ================= ⚡ 아케이드 =================
+   도전·종합시험과 같은 문제 생성기(GEN)를 공용 arcade.js 에 넘긴다.
+   보기를 누르는 순간 채점(1회) · 해설은 끝난 뒤 「틀린 문제 다시 보기」에서만 보인다. */
+function arcadeQ(){
+  let q; for(let i=0;i<8;i++){ q=GEN.exam(); if(q.kind!=="build") break; }
+  if(q.kind==="build") q=qDecode();
+  let html=null;
+  if(q.part!==undefined&&(q.part!==null||q.showPart)){ const d=document.createElement("div"); d.className="partlist"; renderPartTable(d,q.part); html=d.outerHTML; }
+  return {prompt:q.prompt, opts:q.opts, answer:q.answer, explain:q.explain, html};
+}
+el("tabArcade").onclick=()=>{
+  if(!window.Arcade){ alert("아케이드를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요."); return; }
+  Arcade.open({
+    id:"material-symbol-master", title:"재료기호 아케이드", sub:"재료기호 마스터", lead:"재료기호 해독·부품란 읽기·KS 규칙이 섞여 나와요. 보자마자 읽어 내는 연습이에요.",
+    gen:arcadeQ,
+    onEnd:(r,foot)=>{
+      if(window.RankKit) RankKit.award(r.pct, "재료기호 — 아케이드");
+      if(window.ResultCollector){
+        const a=document.createElement("div"); foot.appendChild(a);
+        rcAttach(a, ()=>({score:r.pct, correct:r.correct, total:r.answered,
+                          wrong:r.wrong.map((w,i)=>(i+1)+"번 "+rcShort(w.mine,16)+"→"+rcShort(w.answer,16)),
+                          durationSec:r.sec}),
+                 {mode:"재료기호 — 아케이드"+" "+r.modeName, extra:["재료기호 순발력", r.modeName+" "+r.grade+"등급"]});
+      }
+    }
+  });
+};
 
 renderLearn();
 })();
