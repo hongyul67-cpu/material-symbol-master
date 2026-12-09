@@ -374,13 +374,14 @@ const fxWrong =e=>{ if(has("shake")) FX.shake(e); if(has("flash")) FX.flash(); }
 const fxBanner=o=>{ if(has("banner")) FX.banner(o); };
 const fxStars =m=>has("starsFor")?FX.starsFor(m):3;
 
-/* ============ 데이터 (기계제도 Ⅰ-9, 표 Ⅰ-18~21) ============ */
+/* ============ 데이터 (기계제도 Ⅰ-9 — 2022 웅보 표 Ⅰ-12~14 · 2015 서울교과서 표 Ⅰ-17~20) ============ */
 // 첫 부분 — 재질
 const FIRST=[
   ["S","강","Steel"],["F","철","Ferrum"],["GC","회주철","Gray casting"],["Al","알루미늄","Aluminium"],
   ["Cu","구리","Copper"],["Br","청동","Bronze"],["Bs","황동","Brass"],["PB","인청동","Phosphor bronze"],
   ["Cr","크롬","Chromium"],["Mg","마그네슘 합금","Magnesium alloy"],["WM","화이트메탈","White metal"],
-  ["HBs","고강도 황동","High strength brass"],["HMn","고망가니즈","High manganese"],["SM","구조용강","Machine structure steel"]
+  ["HBs","고강도 황동","High strength brass"],["HMn","고망가니즈","High manganese"],["SM","구조용강","Machine structure steel"],
+  ["AlBr","알루미늄청동","Aluminium bronze"],["MS","연강","Mild steel"],["NiCu","니켈구리합금","Nickel copper alloy"]
 ];
 // 중간 부분 — 규격명·제품명
 const MIDDLE=[
@@ -455,13 +456,13 @@ const LEARN=[
    body:"도면을 만들려면 <b>무엇으로 만들지</b>도 알려 줘야 합니다. 그래서 도면 오른쪽 아래 <b>부품란</b>에는 부품마다 <span class='hl'>재질</span>이 적혀 있습니다.<br><br>이때 ‘회주철’, ‘황동’처럼 한글 이름을 쓰지 않고 <span class='hl'>규격에 정해진 재료 기호</span>를 씁니다. 이름은 부르는 사람마다 다를 수 있지만 기호는 하나뿐이기 때문입니다. (규격이 없는 <b>비금속 재료만</b> 이름을 직접 적습니다.)<br><br>딱 이것만 알면 이 쪽은 끝입니다 — <b>부품란의 알파벳+숫자 = 그 부품의 재료.</b>",
    widget:"wPart"},
   {title:"② 규칙은 하나 — 세 부분으로 끊어 읽기",
-   body:"재료 기호는 대개 <span class='hl'>세 부분</span>입니다.<br><br><b>첫 부분 = 재질</b> (무슨 금속인가) · <b>중간 부분 = 규격명·제품명</b> (어떻게 만든/어디에 쓰는 것인가) · <b>끝 부분 = 종류</b> (인장 강도·탄소 함유량·몇 종인가)<br><br>아래에서 재료를 바꿔 가며 조각을 눌러 보세요. <b>끝 숫자의 뜻이 재료마다 다르다</b>는 점이 가장 중요합니다 — <span class='hl'>SM45C의 45는 탄소 0.45%</span>, <span class='hl'>SC450의 450은 인장 강도</span>입니다.",
+   body:"재료 기호는 대개 <span class='hl'>세 부분</span>입니다.<br><br><b>처음 부분(첫 부분) = 재질</b> (무슨 금속인가) · <b>중간 부분 = 규격명·제품명</b> (어떻게 만든/어디에 쓰는 것인가) · <b>끝 부분 = 종류</b> (인장 강도·탄소 함유량·몇 종인가)<br><br>아래에서 재료를 바꿔 가며 조각을 눌러 보세요. <b>끝 숫자의 뜻이 재료마다 다르다</b>는 점이 가장 중요합니다 — <span class='hl'>SM45C의 45는 탄소 0.45%</span>, <span class='hl'>SC450의 450은 인장 강도</span>입니다.",
    widget:"wDec"},
-  {title:"③ 첫 부분·중간 부분 기호표",
+  {title:"③ 처음 부분(첫 부분)·중간 부분 기호표",
    body:"외울 것은 많지 않습니다. 우리 수업에서 실제로 만나는 것은 <b>S(강)·GC(회주철)·AL(알루미늄)</b> 정도이고, 중간 부분은 <b>S(일반구조용)·C(주조품)·F(단조품)·M(기계구조용)</b>이 대부분입니다.<br><br>카드를 눌러 <b>기호 ↔ 뜻</b>을 뒤집어 보세요.",
    widget:"wTable"},
   {title:"④ 끝에 덧붙는 기호 (열처리·마무리)",
-   body:"필요하면 기호 뒤에 <b>네 번째 부분</b>을 더 붙여 <span class='hl'>조직 상태·열처리·표면 마무리</span>를 나타냅니다.<br><br>가장 많이 보는 것은 <b>A(풀림) · N(불림) · Q(담금질·뜨임)</b>입니다.<br><br>도면에 표시하는 자리도 정해져 있습니다 — <b>부품 전체</b>를 열처리하면 부품란이나 주서에 적고, <b>부품의 일부</b>만 열처리하면 그 자리의 외형선에 <span class='hl'>나란히 조금 떼어서 굵은 1점 쇄선</span>을 긋고 열처리 방법을 적습니다. 열처리 조건이 복잡하면 기호 대신 <b>비고란이나 주서</b>에 ‘전체 열처리 HRC 50±2’처럼 적습니다.",
+   body:"필요하면 기호 뒤에 <b>네 번째 부분</b>을 더 붙여 <span class='hl'>조직 상태·열처리·표면 마무리</span>를 나타냅니다.<br><br>가장 많이 보는 것은 <b>A(풀림) · N(불림) · Q(담금질·뜨임)</b>입니다.<br><br>도면에 표시하는 자리도 정해져 있습니다 — <b>부품 전체</b>를 열처리하면 부품란에 재질과 함께 적거나 주서란에 적고, <b>부품의 일부</b>만 열처리하면 그 자리의 외형선에 <span class='hl'>나란히 조금 떼어서 굵은 1점 쇄선</span>을 긋고 열처리 방법을 적습니다. 열처리 조건이 복잡하면 기호 대신 <b>비고란이나 주서</b>에 ‘전체 열처리 HRC 50±2’처럼 적습니다.",
    widget:"wSuffix"}
 ];
 let page=0, seen=new Set();
@@ -554,7 +555,7 @@ el("decoder").addEventListener("click",e=>{
 el("btnRevealAll").onclick=()=>{ MAT[decIdx].p.forEach((_,i)=>decOpen.add(i)); renderDecoder(); };
 
 let tblWhich="first";
-el("tblSeg").innerHTML='<button class="segBtn" type="button" data-w="first" aria-pressed="true">첫 부분 (재질)</button>'+
+el("tblSeg").innerHTML='<button class="segBtn" type="button" data-w="first" aria-pressed="true">처음 부분 (재질)</button>'+
   '<button class="segBtn" type="button" data-w="middle" aria-pressed="false">중간 부분 (규격·제품명)</button>';
 el("tblSeg").addEventListener("click",e=>{
   const b=e.target.closest(".segBtn"); if(!b) return;
