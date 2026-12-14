@@ -626,6 +626,42 @@ L.push({
   anse: '재질 칸이다. 열처리처럼 덧붙는 지시는 비고 칸에 적는다.'
 });
 
+/* 원래 장마다 학생 PC·A4 활동지 주소(bp-sheet)를 고정하고, 이 장을 인용하는 주차 모듈 자료와
+   같은 단원의 앞뒤 장을 '관련 자료'로 잇는다(12-14). 주차 자료는 사례가 달라 '응용'으로 표시한다. */
+(function(){
+  var PREFIX="drawing-symbols-material-", PAGE="part-material.html", PLUS="handout/m2-plus.html", WEEKS={"23": [6], "10": [7], "13": [8], "5": [9], "25": [10]}, PLUSAT=[13];
+  var pad=function(w){ return (w<10?'0':'')+w; };
+  L.forEach(function(s,i){
+    var n=i+1, m=[];
+    s.materialId=PREFIX+n;
+    (WEEKS[n]||[]).forEach(function(w){
+      m.push({label:'응용 · '+w+'주 모듈 설명 장', url:PAGE+'?w='+w+'#slides'});
+      m.push({label:'응용 · '+w+'주 짝 PC 실습', url:'handout/class-w'+pad(w)+'.html#practice'});
+      m.push({label:'응용 · '+w+'주 유인물 A4', url:'handout/w'+pad(w)+'.html'});
+    });
+    if(PLUSAT.indexOf(n)>=0) m.push({label:'보충 · 쉬운 단계와 심화 양면지', url:PLUS});
+    var same=[]; L.forEach(function(x,k){ if(x.u===s.u) same.push(k); });
+    var at=same.indexOf(i), prev=same[at-1], next=same[at+1];
+    if(prev!=null) m.push({label:'선수 개념 · '+L[prev].t, url:'index.html?bp-slide='+PREFIX+(prev+1)});
+    if(next!=null) m.push({label:'다음 개념 · '+L[next].t, url:'index.html?bp-slide='+PREFIX+(next+1)});
+    s.materials=m;
+  });
+})();
+
+/* 짝 활동 뒤, 단원 형성평가의 첫 문항에서 새 조건을 판단한다. */
+var unitAssessments = {
+  "1. 기계 재료의 개요": {"q": "같은 외형의 기어 둘이 서로 다른 재료로 지정되어 있습니다. 주문 재료를 정하는 근거는?", "o": ["그림의 색", "부품번호에 대응하는 부품란의 재료 기호"], "a": 1, "e": "모양이 같아도 용도에 따라 재료가 다를 수 있으므로 번호를 따라 기호를 확인합니다."},
+  "2. 기호의 구성": {"q": "SM35C와 SM45C가 표시된 두 축을 구분해 옮기려고 합니다. 어떤 기록이 충분한가요?", "o": ["두 기호의 문자와 숫자를 끝까지 적는다", "둘 다 SM이라고만 적는다"], "a": 0, "e": "재료 기호의 끝부분과 숫자도 종류를 구분하는 정보입니다."},
+  "3. 기호 해독 연습": {"q": "회주철품 표에서 GC300의 300은 무엇을 나타내나요?", "o": ["탄소 3.00%", "최소 인장 강도 300 N/mm²"], "a": 1, "e": "GC는 회주철품을 가리키며 그 뒤의 수치는 최소 인장 강도를 나타냅니다."},
+  "4. 끝에 덧붙는 기호": {"q": "같은 기본 재료 기호 뒤에 추가 처리 기호가 있습니다. 재료를 작업표에 옮길 때 어떻게 할까요?", "o": ["추가 기호까지 옮기고 처리 조건을 규격표에서 확인한다", "기본 기호만 옮기고 끝낸다"], "a": 0, "e": "덧붙임 기호는 재료의 상태나 처리 조건을 구분하므로 빠지면 작업 지시가 달라집니다."},
+  "5. 열처리 도면 표시": {"q": "도면에는 축의 끝 18 mm 구간만 경화하도록 범위 표시가 있습니다. 처리할 곳은?", "o": ["축 전체", "지시된 끝 18 mm"], "a": 1, "e": "부분 열처리는 지시된 범위에 적용합니다."},
+  "6. 부품란 읽기": {"q": "부품란에 11번 덮개 GC200, 12번 축 SM35C가 있습니다. 12번 발주표에 옮길 기호는?", "o": ["SM35C", "GC200"], "a": 0, "e": "번호 12의 행에서 부품명과 재료 기호를 함께 확인합니다."}
+};
+Object.keys(unitAssessments).forEach(function (unit) {
+  var firstSlide = L.find(function (slide) { return slide.u === unit; });
+  firstSlide.assessment = unitAssessments[unit];
+});
+
 window.LESSON = L;
 window.LESSFIG = FIG;
 })();
